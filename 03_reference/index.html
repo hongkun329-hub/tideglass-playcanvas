@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#041521">
+<title>潮镜 · TIDEGLASS</title>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<main id="stage" data-state="home">
+ <div class="surface" id="sea"></div>
+ <canvas id="game" width="1280" height="720" aria-label="潮镜深海弹幕射击游戏"></canvas>
+ <div id="shade"></div>
+ <div id="home">
+  <header class="top">
+   <span class="insignia"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M2 4 22 12 24 2 26 12 46 4 35 20 27 17 24 34 21 17 13 20Z"/><path d="M6 8 24 16 42 8M15 3 24 7 33 3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>潮镜<span class="divide">/</span>深海测绘队</span></span>
+   <span class="station">STATION 07 &nbsp;&nbsp;·&nbsp;&nbsp; NORTH TRENCH</span>
+  </header>
+  <section class="intro">
+   <div class="lead"><span></span>深海弹幕射击<span class="leadline"></span><b>ARCADE</b></div>
+   <h1 aria-label="TIDEGLASS 潮镜">
+    <svg class="logotype" viewBox="0 0 587 153" aria-hidden="true">
+     <defs>
+      <linearGradient id="tooth" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffbe9"/><stop offset=".6" stop-color="#eeeedd"/><stop offset="1" stop-color="#89dacf"/></linearGradient>
+      <path id="S" d="M0 21 13 8H55V34H23V50L55 69V122L42 135H0V109H32V87L0 68Z"/>
+     </defs>
+     <g transform="translate(26 0) skewX(-9)" fill="url(#tooth)" fill-rule="evenodd">
+      <path d="M0 8H60V34H42V135H17V34H0ZM66 8H91V135H66ZM99 8H146L162 26V117L146 135H99ZM124 33V110H133L137 105V38L133 33ZM170 8H224V33H195V56H218V80H195V110H224V135H170Z"/>
+      <path d="M249 8H295V34H263L260 38V105L264 109H272V84H265V61H296V135H248L235 121V22ZM304 8H329V110H355V135H304ZM357 135 378 8H411L431 135H406L403 111H383L380 135ZM386 87H400L393 39Z"/>
+      <use href="#S" x="438"/><use href="#S" x="501"/>
+     </g>
+     <path d="m133 145 266 -5 -73 7 -174 2ZM437 140 550 137 445 145Z" fill="#35eac9"/>
+    </svg>
+   </h1>
+   <p class="subtitle">切换护盾吸收同色弹幕，击穿海沟深处的玻璃王冠。</p>
+   <div class="actions">
+    <button id="start" class="primary"><span>开始潜航</span><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H24M16 2 25 10 16 18"/></svg></button>
+    <button id="how" class="ghost">操作指南</button>
+   </div>
+   <button class="replay-start" id="demo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 3 10 6 -10 6Z"/></svg>观看自动试玩</button>
+  </section>
+  <aside class="plate"><i></i> M–07<span>鳐式测绘艇</span></aside>
+  <div class="foot"><div><i class="pip"></i>最佳记录 <b id="best">000000</b></div><span id="engine">PLAYCANVAS</span></div>
+ </div>
+ <button class="sound icon" id="sound" aria-label="切换音效" title="音效 M">
+   <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 11H9L14 6V22L9 17H5Z"/><path id="waveform" d="M17 10Q21 14 17 18M20 7Q27 14 20 21"/><path id="muteline" d="M18 11L24 17M24 11 18 17"/></svg>
+ </button>
+ <div id="playhud" hidden>
+  <div class="hudline">
+   <div class="life"><span class="hud-label">艇体</span><div id="lives"></div></div>
+   <div class="pts"><b id="score">000000</b><em id="combo"></em></div>
+   <div class="wave"><span id="wave">01 / 03</span><span class="hud-label" id="waveName">浅海哨群</span></div>
+   <button class="icon" id="pause" aria-label="暂停" title="暂停 P"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="pausebars" d="M10 7V21M18 7V21"/></svg></button>
+  </div>
+  <div class="boss" id="boss" hidden><span id="phase"></span><div><i id="bossfill"></i></div></div>
+  <div class="notice" id="banner"><b id="label"></b><span id="sub"></span></div>
+  <div class="bottomline">
+   <button id="polarity" class="action shield"><i></i><span id="tone">青盾</span><kbd>空格</kbd><span>换色</span></button>
+   <button id="pulse" class="action pulse"><span>脉冲</span><div id="meter"></div><b id="quantity">0 / 12</b><kbd>E</kbd></button>
+   <span class="hint" id="hint">移动 WASD / 方向键　·　慢速 Shift</span>
+  </div>
+ </div>
+ <div id="hurt"></div>
+ <div id="overlay" hidden>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+   <div class="pre" id="pre"></div><h2 id="dialogTitle">操作指南</h2>
+   <div class="guide" id="guide">
+    <div><i class="shape cross">✣</i><p><b>自动向右射击</b>方向键或 WASD 移动，也可以按住鼠标左键或单指拖动。按住 Shift 微调。只有白芯会受击。</p></div>
+    <div><i class="shape both"></i><p><b>认准圆环与菱形</b>空格、右键或点左下角换色。同色吸收，异色闪避。擦过异色有额外分，别碰敌舰。</p></div>
+    <div><i class="shape surge">◎</i><p><b>满 12 格释放脉冲</b>按 E 或点能量条，清弹、伤敌并短暂无敌。条纹预警后白色压缩流会穿透两种护盾，提前离开。</p></div>
+    <div class="other">P 或 Esc 暂停　/　M 切换音效　/　触屏建议横握</div>
+   </div>
+   <p id="detail" hidden></p><div class="stats" id="stats" hidden></div>
+   <div class="actions"><button class="primary" id="resume">继续潜航</button><button class="ghost" id="restart">重试</button><button id="leave" class="text">返回标题</button></div>
+  </section>
+ </div>
+ <div id="failure" hidden>加载未完成。请保留 vendor 与源文件的目录结构后重试。</div>
+ <noscript>请启用浏览器的 JavaScript 来运行《潮镜》。</noscript>
+</main>
+<script src="vendor/playcanvas.min.js"></script>
+<script src="sim.js"></script>
+<script src="pilot.js"></script>
+<script src="art.js"></script>
+<script src="view.js"></script>
+<script src="controls.js"></script>
+</body>
+</html>
